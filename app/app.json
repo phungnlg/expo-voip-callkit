@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "VoIP Companion",
+    "slug": "expo-voip-callkit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "voipcompanion",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "bundleIdentifier": "com.phungnlg.voipcompanion",
+      "infoPlist": {
+        "UIBackgroundModes": ["voip", "audio", "remote-notification"],
+        "NSMicrophoneUsageDescription": "Used for in-call audio"
+      },
+      "entitlements": {
+        "aps-environment": "production"
+      }
+    },
+    "android": {
+      "package": "com.phungnlg.voipcompanion",
+      "googleServicesFile": "./google-services.json",
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_PHONE_CALL",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.USE_FULL_SCREEN_INTENT",
+        "android.permission.WAKE_LOCK",
+        "android.permission.MANAGE_OWN_CALLS"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      "expo-secure-store",
+      [
+        "expo-build-properties",
+        {
+          "ios": { "useFrameworks": "static" }
+        }
+      ],
+      "@react-native-firebase/app",
+      "@react-native-firebase/messaging"
+    ]
+  }
+}
